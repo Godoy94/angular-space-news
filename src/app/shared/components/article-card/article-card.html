@@ -1,0 +1,38 @@
+<article class="card">
+  <div class="card__media">
+    @if (item().image_url) {
+      <img [src]="item().image_url" [alt]="'Imagem: ' + item().title" loading="lazy" />
+    }
+    <span class="badge">{{ item().news_site }}</span>
+  </div>
+  <div class="card__body">
+    <time class="muted" [attr.datetime]="item().published_at">{{ item().published_at | dataPtBr }}</time>
+    <h3 class="card__title">
+      @if (kind() === 'article') {
+        <a [routerLink]="['/noticias', item().id]">{{ item().title }}</a>
+      } @else {
+        <a [href]="item().url" target="_blank" rel="noopener noreferrer">{{ item().title }}</a>
+      }
+    </h3>
+    <p class="card__summary">{{ item().summary | resumo: 160 }}</p>
+    <div class="card__actions">
+      @if (kind() === 'article') {
+        <a class="btn btn--ghost" [routerLink]="['/noticias', item().id]">Ler mais</a>
+      } @else {
+        <a class="btn btn--ghost" [href]="item().url" target="_blank" rel="noopener noreferrer">
+          Abrir original <span aria-hidden="true">↗</span>
+        </a>
+      }
+      <button
+        type="button"
+        class="btn btn--icon"
+        [class.is-saved]="saved()"
+        [attr.aria-pressed]="saved()"
+        [attr.aria-label]="saved() ? 'Remover dos salvos' : 'Salvar para ler depois'"
+        (click)="toggleSave()"
+      >
+        <span aria-hidden="true">{{ saved() ? '★' : '☆' }}</span>
+      </button>
+    </div>
+  </div>
+</article>

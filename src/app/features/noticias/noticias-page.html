@@ -1,0 +1,89 @@
+<section class="page-head">
+  <p class="eyebrow">Spaceflight News API</p>
+  <h1>Notícias espaciais</h1>
+  <p class="muted">As últimas notícias sobre lançamentos, missões e exploração espacial, direto das principais fontes.</p>
+</section>
+
+<form class="filters" [formGroup]="filters" role="search" aria-label="Filtros de notícias" (ngSubmit)="$event.preventDefault()">
+  <label class="field field--grow">
+    <span>Buscar</span>
+    <input type="search" formControlName="search" placeholder="Ex.: Starship, Artemis, ISS…" autocomplete="off" />
+  </label>
+
+  <label class="field">
+    <span>Veículo</span>
+    <select formControlName="newsSite">
+      <option value="">Todos os veículos</option>
+      @for (site of newsSites(); track site) {
+        <option [value]="site">{{ site }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="field">
+    <span id="ordering-label">Ordenação</span>
+    <button
+      type="button"
+      class="btn toggle"
+      aria-labelledby="ordering-label"
+      (click)="toggleOrdering()"
+    >
+      @if (filters.controls.ordering.value === '-published_at') {
+        <span aria-hidden="true">↓</span> Mais recentes
+      } @else {
+        <span aria-hidden="true">↑</span> Mais antigas
+      }
+    </button>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" formControlName="hasLaunch" />
+    <span>Com lançamento associado</span>
+  </label>
+</form>
+
+@if (loading()) {
+  <div class="hero-skeleton shimmer" aria-hidden="true"></div>
+  <app-skeleton-grid [amount]="6" />
+} @else if (error()) {
+  <app-state-message variant="error" title="Falha ao carregar notícias" [message]="error()!" (retry)="load()" />
+} @else if (isEmpty()) {
+  <app-state-message
+    title="Nenhuma notícia encontrada"
+    message="Tente outros termos de busca ou remova alguns filtros."
+  />
+  @if (hasActiveFilters()) {
+    <div class="center"><button type="button" class="btn btn--primary" (click)="clearFilters()">Limpar filtros</button></div>
+  }
+} @else {
+  <p class="result-count muted">{{ count() }} notícia(s) encontrada(s)</p>
+
+  @if (hero(); as featured) {
+    <article class="hero">
+      <div class="hero__media">
+        @if (featured.image_url) {
+          <img [src]="featured.image_url" [alt]="'Imagem: ' + featured.title" />
+        }
+      </div>
+      <div class="hero__body">
+        <span class="hero__tag">★ Destaque · {{ featured.news_site }}</span>
+        <h2><a [routerLink]="['/noticias', featured.id]">{{ featured.title }}</a></h2>
+        <p>{{ featured.summary | resumo: 280 }}</p>
+        <div class="hero__meta">
+          <time [attr.datetime]="featured.published_at">{{ featured.published_at | dataPtBr }}</time>
+          <a class="btn btn--primary" [routerLink]="['/noticias', featured.id]">Ler destaque</a>
+        </div>
+      </div>
+    </article>
+  }
+
+  @if (feed().length) {
+    <div class="grid">
+      @for (item of feed(); track item.id) {
+        <app-article-card [item]="item" />
+      }
+    </div>
+  }
+
+  <app-pagination [page]="page()" [count]="count()" [pageSize]="pageSize" (pageChange)="goToPage($event)" />
+}

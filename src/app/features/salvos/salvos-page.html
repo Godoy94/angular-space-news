@@ -1,0 +1,59 @@
+<section class="page-head">
+  <p class="eyebrow">Sua lista de leitura</p>
+  <h1>Salvos</h1>
+  <p class="muted">Conteúdos guardados neste navegador. Adicione notas pessoais para lembrar por que salvou cada um.</p>
+</section>
+
+@if (store.count() === 0) {
+  <app-state-message
+    title="Nenhum conteúdo salvo ainda"
+    message="Toque na estrela de uma notícia, blog ou relatório para guardá-lo aqui."
+  />
+  <div class="center"><a class="btn btn--primary" routerLink="/noticias">Explorar notícias</a></div>
+} @else {
+  <p class="muted small">{{ store.count() }} item(ns) salvo(s)</p>
+  <ul class="saved-list">
+    @for (b of store.bookmarks(); track key(b)) {
+      <li class="saved">
+        <div class="saved__media">
+          @if (b.imageUrl) { <img [src]="b.imageUrl" [alt]="'Imagem: ' + b.title" loading="lazy" /> }
+        </div>
+        <div class="saved__body">
+          <div class="saved__tags">
+            <span class="kind">{{ labels[b.kind] }}</span>
+            <span class="muted small">{{ b.newsSite }} · salvo em {{ b.savedAt | dataPtBr }}</span>
+          </div>
+          <h2 class="saved__title">
+            @if (b.kind === 'article') {
+              <a [routerLink]="['/noticias', b.id]">{{ b.title }}</a>
+            } @else {
+              <a [href]="b.url" target="_blank" rel="noopener noreferrer">{{ b.title }}</a>
+            }
+          </h2>
+          <p class="muted small">{{ b.summary | resumo: 180 }}</p>
+
+          @if (editingKey() === key(b)) {
+            <div class="note-edit">
+              <label [for]="'note-' + key(b)">Sua nota</label>
+              <textarea [id]="'note-' + key(b)" rows="2" [formControl]="noteControl" maxlength="300"></textarea>
+              <div class="row">
+                <button type="button" class="btn btn--primary" (click)="saveNote(b)">Salvar nota</button>
+                <button type="button" class="btn" (click)="cancelEdit()">Cancelar</button>
+              </div>
+            </div>
+          } @else if (b.note) {
+            <blockquote class="note">📝 {{ b.note }}</blockquote>
+          }
+
+          <div class="row saved__actions">
+            <button type="button" class="btn" (click)="startEdit(b)">{{ b.note ? 'Editar nota' : 'Adicionar nota' }}</button>
+            <a class="btn btn--ghost" [href]="b.url" target="_blank" rel="noopener noreferrer">Fonte original ↗</a>
+            <button type="button" class="btn btn--danger" (click)="remove(b)" [attr.aria-label]="'Remover ' + b.title + ' dos salvos'">
+              Remover
+            </button>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+}

@@ -1,0 +1,53 @@
+<a class="back" routerLink="/noticias"><span aria-hidden="true">←</span> Voltar para notícias</a>
+
+@if (loading()) {
+  <div class="detail-skeleton" role="status" aria-label="Carregando notícia">
+    <div class="sk sk--title"></div>
+    <div class="sk sk--image"></div>
+    <div class="sk"></div>
+    <div class="sk short"></div>
+    <span class="sr-only">Carregando…</span>
+  </div>
+} @else if (notFound()) {
+  <app-state-message title="Notícia não encontrada" message="O conteúdo que você procura não existe ou foi removido." />
+} @else if (error()) {
+  <app-state-message variant="error" title="Falha ao carregar a notícia" [message]="error()!" (retry)="retry()" />
+} @else if (article(); as a) {
+  <article class="detail">
+    <header class="detail__head">
+      <span class="detail__site">{{ a.news_site }}</span>
+      <h1>{{ a.title }}</h1>
+      <p class="detail__meta muted">
+        Por <strong>{{ authors() }}</strong> ·
+        <time [attr.datetime]="a.published_at">{{ a.published_at | dataPtBr }}</time>
+      </p>
+    </header>
+
+    @if (a.image_url) {
+      <img class="detail__image" [src]="a.image_url" [alt]="'Imagem: ' + a.title" />
+    }
+
+    <p class="detail__summary">{{ a.summary | resumo }}</p>
+
+    @if (a.launches?.length || a.events?.length) {
+      <div class="tags" aria-label="Lançamentos e eventos associados">
+        @for (l of a.launches ?? []; track l.launch_id) {
+          <span class="tag tag--launch">🚀 Lançamento {{ l.launch_id.slice(0, 8) }} <small>({{ l.provider }})</small></span>
+        }
+        @for (e of a.events ?? []; track e.event_id) {
+          <span class="tag tag--event">📅 Evento #{{ e.event_id }} <small>({{ e.provider }})</small></span>
+        }
+      </div>
+    }
+
+    <div class="detail__actions">
+      <a class="btn btn--primary" [href]="a.url" target="_blank" rel="noopener noreferrer">
+        Ler na fonte original <span aria-hidden="true">↗</span>
+      </a>
+      <button type="button" class="btn" [class.is-saved]="saved()" [attr.aria-pressed]="saved()" (click)="toggleSave()">
+        <span aria-hidden="true">{{ saved() ? '★' : '☆' }}</span>
+        {{ saved() ? 'Salvo' : 'Salvar para ler depois' }}
+      </button>
+    </div>
+  </article>
+}

@@ -1,0 +1,20 @@
+:host { display: block; height: 100%; }
+.card {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: transform .2s, border-color .2s;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card__media { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); }
+.card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge {
+  position: absolute; left: .75rem; bottom: .75rem; padding: .2rem .6rem; border-radius: 999px;
+  background: rgba(5, 8, 20, .8); color: var(--accent-2); font-size: .75rem; font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+.card__body { display: flex; flex-direction: column; gap: .5rem; padding: 1rem; flex: 1; }
+.card__title { font-size: 1.05rem; line-height: 1.35; margin: 0; }
+.card__title a { color: var(--text); text-decoration: none; }
+.card__title a:hover { color: var(--accent-2); }
+.card__summary { color: var(--muted); font-size: .9rem; margin: 0; flex: 1; }
+.card__actions { display: flex; justify-content: space-between; align-items: center; margin-top: .5rem; }

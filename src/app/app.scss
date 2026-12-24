@@ -1,0 +1,25 @@
+.skip-link {
+  position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .5rem 1rem; z-index: 100;
+}
+.skip-link:focus { left: 0; }
+.header {
+  position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
+  background: rgba(7, 10, 24, .8); border-bottom: 1px solid var(--border);
+}
+.header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; padding-bottom: .75rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); }
+.brand__logo { font-size: 1.8rem; }
+.brand__text { font-size: 1.25rem; line-height: 1.1; display: flex; flex-direction: column; }
+.brand__text strong { color: var(--accent-2); }
+.brand__text small { font-size: .7rem; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+.nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+.nav a {
+  color: var(--muted); text-decoration: none; padding: .45rem .8rem; border-radius: 999px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: .4rem;
+}
+.nav a:hover { color: var(--text); background: var(--surface-2); }
+.nav a.active { color: #fff; background: linear-gradient(135deg, var(--accent), #4f46e5); }
+.nav__badge { background: var(--accent-2); color: #06121f; border-radius: 999px; font-size: .7rem; font-weight: 700; padding: 0 .4rem; min-width: 1.2rem; text-align: center; }
+.main { padding-top: 2rem; padding-bottom: 3rem; min-height: 70vh; outline: none; }
+.footer { border-top: 1px solid var(--border); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; text-align: center; }
+.footer a { color: var(--accent-2); }

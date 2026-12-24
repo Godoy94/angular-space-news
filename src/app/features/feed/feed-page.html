@@ -1,0 +1,28 @@
+<section class="page-head">
+  <p class="eyebrow">Spaceflight News API</p>
+  <h1>{{ heading() }}</h1>
+  <p class="muted">{{ description() }}</p>
+</section>
+
+<div class="search-bar" role="search">
+  <label class="field">
+    <span>Buscar em {{ heading() | lowercase }}</span>
+    <input type="search" [formControl]="search" placeholder="Digite um termo…" autocomplete="off" />
+  </label>
+</div>
+
+@if (loading()) {
+  <app-skeleton-grid [amount]="6" />
+} @else if (error()) {
+  <app-state-message variant="error" [title]="'Falha ao carregar ' + heading()" [message]="error()!" (retry)="load()" />
+} @else if (isEmpty()) {
+  <app-state-message title="Nenhum resultado encontrado" [message]="term() ? 'Nada encontrado para “' + term() + '”.' : 'Nenhum conteúdo disponível no momento.'" />
+} @else {
+  <p class="muted small">{{ count() }} resultado(s)</p>
+  <div class="grid">
+    @for (item of items(); track item.id) {
+      <app-article-card [item]="item" [kind]="bookmarkKind()" />
+    }
+  </div>
+  <app-pagination [page]="page()" [count]="count()" [pageSize]="pageSize" (pageChange)="goToPage($event)" />
+}

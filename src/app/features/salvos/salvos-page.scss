@@ -1,0 +1,18 @@
+.saved-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.saved { display: grid; grid-template-columns: 220px 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.saved__media { background: var(--surface-2); min-height: 140px; }
+.saved__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.saved__body { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+.saved__tags { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.kind { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-2); }
+.saved__title { margin: 0; font-size: 1.15rem; }
+.saved__title a { color: var(--text); text-decoration: none; }
+.saved__title a:hover { color: var(--accent-2); }
+.small { font-size: .85rem; margin: 0; }
+.note { margin: .25rem 0; padding: .5rem .75rem; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 6px; }
+.note-edit { display: grid; gap: .4rem; }
+.note-edit label { font-size: .85rem; color: var(--muted); }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.saved__actions { margin-top: auto; }
+.center { display: flex; justify-content: center; }
+@media (max-width: 640px) { .saved { grid-template-columns: 1fr; } .saved__media { aspect-ratio: 16 / 9; } }
