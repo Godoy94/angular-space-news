@@ -24,7 +24,7 @@
     </header>
 
     @if (a.image_url) {
-      <img class="detail__image" [src]="a.image_url" [alt]="'Imagem: ' + a.title" />
+      <img class="detail__image" [src]="a.image_url" [alt]="'Imagem: ' + a.title" appImgFallback />
     }
 
     <p class="detail__summary">{{ a.summary | resumo }}</p>

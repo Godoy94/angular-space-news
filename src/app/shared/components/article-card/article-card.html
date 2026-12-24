@@ -1,7 +1,7 @@
 <article class="card">
   <div class="card__media">
     @if (item().image_url) {
-      <img [src]="item().image_url" [alt]="'Imagem: ' + item().title" loading="lazy" />
+      <img [src]="item().image_url" [alt]="'Imagem: ' + item().title" loading="lazy" appImgFallback />
     }
     <span class="badge">{{ item().news_site }}</span>
   </div>

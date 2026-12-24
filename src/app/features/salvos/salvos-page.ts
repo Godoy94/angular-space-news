@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Bookmark, BookmarkKind } from '../../core/models/space-news';
 import { BookmarksStore } from '../../core/services/bookmarks.store';
 import { StateMessage } from '../../shared/components/feedback/state-message';
+import { ImgFallbackDirective } from '../../shared/directives/img-fallback.directive';
 import { DataPtBrPipe, ResumoPipe } from '../../shared/pipes/format.pipes';
 
 export const KIND_LABELS: Record<BookmarkKind, string> = {
@@ -14,7 +15,7 @@ export const KIND_LABELS: Record<BookmarkKind, string> = {
 
 @Component({
   selector: 'app-salvos-page',
-  imports: [ReactiveFormsModule, RouterLink, StateMessage, DataPtBrPipe, ResumoPipe],
+  imports: [ImgFallbackDirective, ReactiveFormsModule, RouterLink, StateMessage, DataPtBrPipe, ResumoPipe],
   templateUrl: './salvos-page.html',
   styleUrl: './salvos-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

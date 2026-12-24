@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { BookmarkKind, SpaceItem } from '../../../core/models/space-news';
 import { BookmarksStore } from '../../../core/services/bookmarks.store';
 import { DataPtBrPipe, ResumoPipe } from '../../pipes/format.pipes';
+import { ImgFallbackDirective } from '../../directives/img-fallback.directive';
 
 @Component({
   selector: 'app-article-card',
-  imports: [RouterLink, DataPtBrPipe, ResumoPipe],
+  imports: [ImgFallbackDirective, RouterLink, DataPtBrPipe, ResumoPipe],
   templateUrl: './article-card.html',
   styleUrl: './article-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

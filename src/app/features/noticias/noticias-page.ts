@@ -7,6 +7,7 @@ import { ListQuery, Ordering, SpaceItem } from '../../core/models/space-news';
 import { SpaceflightNewsService } from '../../core/services/spaceflight-news.service';
 import { PAGE_SIZE, pageOffset } from '../../core/utils/format';
 import { ArticleCard } from '../../shared/components/article-card/article-card';
+import { ImgFallbackDirective } from '../../shared/directives/img-fallback.directive';
 import { SkeletonGrid } from '../../shared/components/feedback/feedback';
 import { StateMessage } from '../../shared/components/feedback/state-message';
 import { Pagination } from '../../shared/components/pagination/pagination';
@@ -16,7 +17,7 @@ export const SEARCH_DEBOUNCE_MS = 400;
 
 @Component({
   selector: 'app-noticias-page',
-  imports: [
+  imports: [ImgFallbackDirective, 
     ReactiveFormsModule,
     RouterLink,
     ArticleCard,

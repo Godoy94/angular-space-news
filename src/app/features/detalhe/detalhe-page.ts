@@ -5,11 +5,12 @@ import { SpaceItem } from '../../core/models/space-news';
 import { BookmarksStore } from '../../core/services/bookmarks.store';
 import { SpaceflightNewsService } from '../../core/services/spaceflight-news.service';
 import { StateMessage } from '../../shared/components/feedback/state-message';
+import { ImgFallbackDirective } from '../../shared/directives/img-fallback.directive';
 import { DataPtBrPipe, ResumoPipe } from '../../shared/pipes/format.pipes';
 
 @Component({
   selector: 'app-detalhe-page',
-  imports: [RouterLink, StateMessage, DataPtBrPipe, ResumoPipe],
+  imports: [ImgFallbackDirective, RouterLink, StateMessage, DataPtBrPipe, ResumoPipe],
   templateUrl: './detalhe-page.html',
   styleUrl: './detalhe-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

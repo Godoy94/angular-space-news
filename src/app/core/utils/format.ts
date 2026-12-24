@@ -13,8 +13,7 @@ export function cleanSummary(summary: string | null | undefined): string {
   if (!summary) return '';
   return summary
     .replace(/<[^>]*>/g, ' ')
-    .replace(/\[&#8230;\]|&#8230;|&hellip;/g, '…')
-    .replace(/\[&hellip;\]/g, '…')
+    .replace(/\[&hellip;\]|&hellip;|\[&#8230;\]|&#8230;/g, '…')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')

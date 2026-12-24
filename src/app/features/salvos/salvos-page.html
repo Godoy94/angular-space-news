@@ -16,7 +16,7 @@
     @for (b of store.bookmarks(); track key(b)) {
       <li class="saved">
         <div class="saved__media">
-          @if (b.imageUrl) { <img [src]="b.imageUrl" [alt]="'Imagem: ' + b.title" loading="lazy" /> }
+          @if (b.imageUrl) { <img [src]="b.imageUrl" [alt]="'Imagem: ' + b.title" loading="lazy" appImgFallback /> }
         </div>
         <div class="saved__body">
           <div class="saved__tags">
